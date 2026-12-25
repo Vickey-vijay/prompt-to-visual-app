@@ -1,0 +1,32 @@
+{
+  "remote_addresses_seen": [
+    "127.0.0.1"
+  ],
+  "local_only": true,
+  "samples": {
+    "samples": 207,
+    "with_connections": 181,
+    "errors": 0
+  },
+  "results": [
+    {
+      "prompt": "Simple flat logo of a coffee cup",
+      "type": "svg",
+      "seconds": 2.6,
+      "ok": true
+    },
+    {
+      "prompt": "Bar chart of sales: Jan 10, Feb 14, Mar 9",
+      "type": "chart",
+      "seconds": 4.0,
+      "ok": true
+    },
+    {
+      "prompt": "Short video of a circle that grows and shrinks",
+      "type": "video",
+      "seconds": 5.0,
+      "ok": true
+    }
+  ],
+  "passed": true
+}

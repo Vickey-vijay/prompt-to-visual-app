@@ -1,0 +1,31 @@
+{
+  "label": "llama_video",
+  "passed": 2,
+  "total": 2,
+  "rows": [
+    {
+      "n": 1,
+      "prompt": "Short video of a ball bouncing across the floor",
+      "provider": "ollama",
+      "model": "llama3.2:3b",
+      "type": "video",
+      "file": "files_llama_video/635ab863961a4404b62e00f23a41c0a3.mp4",
+      "error": null,
+      "attempts": 1,
+      "seconds": 5.4,
+      "ok": true
+    },
+    {
+      "n": 2,
+      "prompt": "Short video of a circle that grows and shrinks",
+      "provider": "ollama",
+      "model": "llama3.2:3b",
+      "type": "video",
+      "file": "files_llama_video/3b486a4f9c8d4d8abf3c87fe2d777f03.mp4",
+      "error": null,
+      "attempts": 1,
+      "seconds": 4.2,
+      "ok": true
+    }
+  ]
+}

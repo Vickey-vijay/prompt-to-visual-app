@@ -1,0 +1,127 @@
+{
+  "label": "llama",
+  "passed": 10,
+  "total": 10,
+  "rows": [
+    {
+      "n": 1,
+      "prompt": "Simple flat logo of a coffee cup",
+      "provider": "ollama",
+      "model": "llama3.2:3b",
+      "type": "svg",
+      "file": "files_llama/0a940d45846a410eb24456a8f01b1d0a.svg",
+      "error": null,
+      "attempts": 1,
+      "seconds": 13.2,
+      "ok": true
+    },
+    {
+      "n": 2,
+      "prompt": "Bar chart of sales: Jan 10, Feb 14, Mar 9",
+      "provider": "ollama",
+      "model": "llama3.2:3b",
+      "type": "chart",
+      "file": "files_llama/7206632703e1479ca04c9ff7b7936e1e.png",
+      "error": null,
+      "attempts": 1,
+      "seconds": 8.0,
+      "ok": true
+    },
+    {
+      "n": 3,
+      "prompt": "Animate a ball bouncing",
+      "provider": "ollama",
+      "model": "llama3.2:3b",
+      "type": "svg",
+      "file": "files_llama/737b75a5f18d44aca2ba8a4dd3364fed.svg",
+      "error": null,
+      "attempts": 1,
+      "seconds": 2.7,
+      "ok": true
+    },
+    {
+      "n": 4,
+      "prompt": "Draw a sunset over mountains",
+      "provider": "ollama",
+      "model": "llama3.2:3b",
+      "type": "svg",
+      "file": "files_llama/3260a67ab9a84afaaf8cf70a5189c374.svg",
+      "error": null,
+      "attempts": 1,
+      "seconds": 3.7,
+      "ok": true
+    },
+    {
+      "n": 5,
+      "prompt": "Pie chart of monthly expenses: rent 40, food 25, travel 15, other 20",
+      "provider": "ollama",
+      "model": "llama3.2:3b",
+      "type": "chart",
+      "file": "files_llama/4bdd195056944129bc80c0c7ad9b58b3.png",
+      "error": null,
+      "attempts": 1,
+      "seconds": 4.9,
+      "ok": true
+    },
+    {
+      "n": 6,
+      "prompt": "Flowchart with three boxes: Start, Process, End, joined by arrows",
+      "provider": "ollama",
+      "model": "llama3.2:3b",
+      "type": "svg",
+      "file": "files_llama/db1ba86166364d1f8a7f4ad131f18173.svg",
+      "error": null,
+      "attempts": 1,
+      "seconds": 2.5,
+      "ok": true
+    },
+    {
+      "n": 7,
+      "prompt": "Line chart of daily temperature for one week: 22, 24, 23, 26, 27, 25, 24",
+      "provider": "ollama",
+      "model": "llama3.2:3b",
+      "type": "chart",
+      "file": "files_llama/550379ae37044889a733b8de81b2efd2.png",
+      "error": null,
+      "attempts": 1,
+      "seconds": 3.4,
+      "ok": true
+    },
+    {
+      "n": 8,
+      "prompt": "Animate a traffic light changing from red to green",
+      "provider": "ollama",
+      "model": "llama3.2:3b",
+      "type": "svg",
+      "file": "files_llama/5942799bddca4a87a197c38a694d38ca.svg",
+      "error": null,
+      "attempts": 1,
+      "seconds": 3.5,
+      "ok": true
+    },
+    {
+      "n": 9,
+      "prompt": "A simple house with a roof, door and two windows",
+      "provider": "ollama",
+      "model": "llama3.2:3b",
+      "type": "svg",
+      "file": "files_llama/7981e8dffe3e444ca0be008bb30be677.svg",
+      "error": null,
+      "attempts": 1,
+      "seconds": 2.9,
+      "ok": true
+    },
+    {
+      "n": 10,
+      "prompt": "A loading spinner made of a rotating circle",
+      "provider": "ollama",
+      "model": "llama3.2:3b",
+      "type": "svg",
+      "file": "files_llama/ec6ad0d395d64328b50b615b12f9de2d.svg",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.5,
+      "ok": true
+    }
+  ]
+}

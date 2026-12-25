@@ -1,0 +1,127 @@
+{
+  "label": "gemini",
+  "passed": 10,
+  "total": 10,
+  "rows": [
+    {
+      "n": 1,
+      "prompt": "Simple flat logo of a coffee cup",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "type": "svg",
+      "file": "files_gemini/e51d94e5e86c48368970becfe75538f5.svg",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.8,
+      "ok": true
+    },
+    {
+      "n": 2,
+      "prompt": "Bar chart of sales: Jan 10, Feb 14, Mar 9",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "type": "chart",
+      "file": "files_gemini/79027c251b0c41ecb3592f7d657a4e12.png",
+      "error": null,
+      "attempts": 1,
+      "seconds": 3.9,
+      "ok": true
+    },
+    {
+      "n": 3,
+      "prompt": "Animate a ball bouncing",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "type": "svg",
+      "file": "files_gemini/08e5ea06c10b49d7b88040c30d500cb7.svg",
+      "error": null,
+      "attempts": 1,
+      "seconds": 2.0,
+      "ok": true
+    },
+    {
+      "n": 4,
+      "prompt": "Draw a sunset over mountains",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "type": "svg",
+      "file": "files_gemini/5721de15e66046aa8e3c65a034c93da5.svg",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.4,
+      "ok": true
+    },
+    {
+      "n": 5,
+      "prompt": "Pie chart of monthly expenses: rent 40, food 25, travel 15, other 20",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "type": "chart",
+      "file": "files_gemini/0220d6d658014713a0fa29d84bf43aa7.png",
+      "error": null,
+      "attempts": 1,
+      "seconds": 3.4,
+      "ok": true
+    },
+    {
+      "n": 6,
+      "prompt": "Flowchart with three boxes: Start, Process, End, joined by arrows",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "type": "svg",
+      "file": "files_gemini/a07f0656059a4ace87734acd6a25abce.svg",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.8,
+      "ok": true
+    },
+    {
+      "n": 7,
+      "prompt": "Line chart of daily temperature for one week: 22, 24, 23, 26, 27, 25, 24",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "type": "chart",
+      "file": "files_gemini/35c7aef44cb946a89c8b3e88b5e80a5d.png",
+      "error": null,
+      "attempts": 1,
+      "seconds": 3.8,
+      "ok": true
+    },
+    {
+      "n": 8,
+      "prompt": "Animate a traffic light changing from red to green",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "type": "svg",
+      "file": "files_gemini/e66fc5830bb34dc9a3d785f103cf96d4.svg",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.4,
+      "ok": true
+    },
+    {
+      "n": 9,
+      "prompt": "A simple house with a roof, door and two windows",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "type": "svg",
+      "file": "files_gemini/d0cb8c3be3884f258d4a866113af9489.svg",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.4,
+      "ok": true
+    },
+    {
+      "n": 10,
+      "prompt": "A loading spinner made of a rotating circle",
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "type": "svg",
+      "file": "files_gemini/524be07d4ee544b5a62d2a7b853f434a.svg",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.2,
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "label": "llama_video",
+  "passed": 0,
+  "total": 2,
+  "rows": [
+    {
+      "n": 1,
+      "prompt": "Short video of a ball bouncing across the floor",
+      "provider": "ollama",
+      "model": "llama3.2:3b",
+      "type": null,
+      "file": null,
+      "error": "The attribute 'save' is not allowed in this sandbox.",
+      "attempts": 3,
+      "seconds": 20.2,
+      "ok": false
+    },
+    {
+      "n": 2,
+      "prompt": "Short video of a circle that grows and shrinks",
+      "provider": "ollama",
+      "model": "llama3.2:3b",
+      "type": null,
+      "file": null,
+      "error": "The attribute 'save' is not allowed in this sandbox.",
+      "attempts": 3,
+      "seconds": 13.8,
+      "ok": false
+    }
+  ]
+}

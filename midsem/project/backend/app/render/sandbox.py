@@ -1,0 +1,120 @@
+"""Run untrusted model-written Python in a separate process with limits.
+
+Layers of protection (in order):
+1. An AST check refuses disallowed imports, dunder names and dangerous built-ins before anything runs.
+2. The code runs in a separate interpreter process, in a fresh temporary folder, with a stripped environment.
+3. A watchdog kills the process after a time limit or when its memory passes a limit.
+4. Inside the process, imports written by the code are checked again, and sockets are switched off.
+These are practical limits for a single-user demo, not a hardened security boundary.
+"""
+import ast
+import logging
+import os
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+import psutil
+
+log = logging.getLogger("app.render.sandbox")
+RUNNER = Path(__file__).with_name("sandbox_runner.py")
+
+ALLOWED_IMPORTS = {
+    "matplotlib", "numpy", "math", "random", "datetime", "collections", "itertools",
+    "statistics", "json", "colorsys", "functools", "string", "textwrap", "decimal", "fractions",
+}
+BANNED_NAMES = {
+    "eval", "exec", "compile", "open", "input", "breakpoint", "globals", "locals", "vars",
+    "getattr", "setattr", "delattr", "memoryview", "exit", "quit",
+}
+
+
+class SandboxError(Exception):
+    """Rendering failed. The message is safe to show the user and to feed back to the model."""
+
+
+def check_code(code: str) -> None:
+    """Static checks. Raises SandboxError with a clear reason."""
+    try:
+        tree = ast.parse(code)
+    except SyntaxError as exc:
+        raise SandboxError(f"Python syntax error on line {exc.lineno}: {exc.msg}") from exc
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                if alias.name.split(".")[0] not in ALLOWED_IMPORTS:
+                    raise SandboxError(f"The import '{alias.name}' is not allowed. Allowed: {', '.join(sorted(ALLOWED_IMPORTS))}.")
+        elif isinstance(node, ast.ImportFrom):
+            if node.level or (node.module or "").split(".")[0] not in ALLOWED_IMPORTS:
+                raise SandboxError(f"The import from '{node.module}' is not allowed. Allowed: {', '.join(sorted(ALLOWED_IMPORTS))}.")
+        elif isinstance(node, ast.Name) and (node.id in BANNED_NAMES or (node.id.startswith("__") and node.id.endswith("__"))):
+            raise SandboxError(f"The name '{node.id}' is not allowed in this sandbox.")
+        elif isinstance(node, ast.Attribute) and (node.attr.startswith("__") or node.attr in BANNED_NAMES):
+            raise SandboxError(f"The attribute '{node.attr}' is not allowed in this sandbox.")
+
+
+def _tree_rss_mb(proc: psutil.Process) -> float:
+    try:
+        total = proc.memory_info().rss
+        for child in proc.children(recursive=True):
+            total += child.memory_info().rss
+        return total / (1024 * 1024)
+    except (psutil.NoSuchProcess, psutil.AccessDenied):
+        return 0.0
+
+
+def _kill_tree(proc: psutil.Process) -> None:
+    try:
+        for child in proc.children(recursive=True):
+            child.kill()
+        proc.kill()
+    except (psutil.NoSuchProcess, psutil.AccessDenied):
+        pass
+
+
+def run_chart_code(code: str, timeout: int = 20, memory_mb: int = 512) -> bytes:
+    """Run matplotlib code and return the PNG bytes it produced."""
+    check_code(code)
+    with tempfile.TemporaryDirectory(prefix="ptv_") as tmp:
+        work = Path(tmp)
+        (work / "code.py").write_text(code, encoding="utf-8")
+        env = {
+            "PATH": os.environ.get("PATH", ""),
+            "SYSTEMROOT": os.environ.get("SYSTEMROOT", ""),
+            "TEMP": str(work),
+            "TMP": str(work),
+            "MPLCONFIGDIR": str(work / "mpl"),
+            "MPLBACKEND": "Agg",
+            "PYTHONDONTWRITEBYTECODE": "1",
+        }
+        out_file, err_file = work / "stdout.txt", work / "stderr.txt"
+        with open(out_file, "wb") as out, open(err_file, "wb") as err:
+            popen = subprocess.Popen(
+                [sys.executable, "-I", str(RUNNER), "code.py"], cwd=work, env=env, stdout=out, stderr=err,
+                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            )
+            proc = psutil.Process(popen.pid)
+            started = time.monotonic()
+            reason = ""
+            while popen.poll() is None:
+                if time.monotonic() - started > timeout:
+                    reason = f"The code took longer than {timeout} seconds and was stopped."
+                elif _tree_rss_mb(proc) > memory_mb:
+                    reason = f"The code used more than {memory_mb} MB of memory and was stopped."
+                if reason:
+                    _kill_tree(proc)
+                    popen.wait()
+                    break
+                time.sleep(0.05)
+        if reason:
+            raise SandboxError(reason)
+        if popen.returncode != 0:
+            tail = err_file.read_text(encoding="utf-8", errors="replace").strip().splitlines()[-6:]
+            log.info("sandbox code failed: %s", " | ".join(tail))
+            raise SandboxError("The Python code failed: " + (" ".join(tail) or f"exit code {popen.returncode}"))
+        png = work / "output.png"
+        if not png.exists():
+            raise SandboxError('The code ran but did not save a picture. Call plt.savefig("output.png") at the end.')
+        return png.read_bytes()

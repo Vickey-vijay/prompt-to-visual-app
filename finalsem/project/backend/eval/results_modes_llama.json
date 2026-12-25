@@ -1,0 +1,77 @@
+{
+  "label": "llama",
+  "rows": [
+    {
+      "mode": "image",
+      "format": "vertical",
+      "prompt": "Simple flat logo of a coffee cup",
+      "provider": "ollama",
+      "type": "svg",
+      "attempts": 1,
+      "error": null,
+      "file": "files_modes_llama/68eebe8b5a3f4021bbef71d1351e2d6d.svg",
+      "size": "viewBox 0 0 360 640",
+      "seconds": 5.0
+    },
+    {
+      "mode": "chart",
+      "format": "square",
+      "prompt": "Bar chart of sales: Jan 10, Feb 14, Mar 9",
+      "provider": "ollama",
+      "type": "chart",
+      "attempts": 1,
+      "error": null,
+      "file": "files_modes_llama/dfb42a2ce077447a99f9e4ccf30fea6c.png",
+      "size": "814x651",
+      "seconds": 7.8
+    },
+    {
+      "mode": "animation",
+      "format": "landscape",
+      "prompt": "Animate a ball bouncing",
+      "provider": "ollama",
+      "type": "svg",
+      "attempts": 1,
+      "error": null,
+      "file": "files_modes_llama/ecc79ea83f7b4d32bee2e922d1e26982.svg",
+      "size": "viewBox 0 0 640 360",
+      "seconds": 2.2
+    },
+    {
+      "mode": "video",
+      "format": "vertical",
+      "prompt": "Short video of a circle that grows and shrinks",
+      "provider": "ollama",
+      "type": "video",
+      "attempts": 1,
+      "error": null,
+      "file": "files_modes_llama/dbbca1eeec2a44c7a7fe7c3832a99d16.mp4",
+      "size": "360x640",
+      "seconds": 6.6
+    },
+    {
+      "mode": "video",
+      "format": "landscape",
+      "prompt": "Short video of a ball bouncing across the floor",
+      "provider": "ollama",
+      "type": "video",
+      "attempts": 1,
+      "error": null,
+      "file": "files_modes_llama/56b6759c685d4b509839dd284a1e38ee.mp4",
+      "size": "640x360",
+      "seconds": 5.6
+    },
+    {
+      "mode": "auto",
+      "format": "free",
+      "prompt": "Simple flat logo of a coffee cup",
+      "provider": "ollama",
+      "type": "svg",
+      "attempts": 1,
+      "error": null,
+      "file": "files_modes_llama/bf54ed6c72a24c25897dfca39c28329c.svg",
+      "size": "viewBox 0 0 100 100",
+      "seconds": 1.5
+    }
+  ]
+}
